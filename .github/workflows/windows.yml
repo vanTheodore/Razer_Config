@@ -31,11 +31,11 @@ jobs:
           cargo --version
           if ((rustc --version) -notmatch 'rustc 1\.99\.1') { throw 'Expected Rust 1.99.1' }
       - name: Tests (also checks both executables)
-        run: cargo test --all-targets
+        run: cargo test --locked --all-targets
       - name: Clippy checks
-        run: cargo clippy --all-targets
+        run: cargo clippy --locked --all-targets
       - name: Build release
-        run: cargo build --release --bins
+        run: cargo build --locked --release --bins
       - name: Smoke test silent restore without a saved preset
         shell: pwsh
         run: |
